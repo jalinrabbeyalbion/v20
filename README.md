@@ -49,10 +49,6 @@ python src/main.py
 **For detailed setup instructions, command reference, and examples:**  
 ➡️ **[READ THE HOW_TO_USE.md GUIDE](docs/HOW_TO_USE.md)**
 
-**VS Code em Português:**
-
-Se você prefere usar o Visual Studio Code em Português, siga o guia do workspace: `.vscode/README-pt-setup.md` (recomenda a instalação do pacote de idioma pt-BR e mostra como forçar o idioma no workspace).
-
 ## 🛠️ Technology Stack
 
 - **Python 3.11** - Core language
