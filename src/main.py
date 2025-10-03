@@ -102,8 +102,9 @@ TRANSLATIONS = load_translations()
 
 # ---------------- FONT LOADING ----------------
 def get_font_for_language(lang_code: str, size: int = 20):
-    # Fonts are in project root (one level up from src/)
-    fonts_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # Fonts are in assets/fonts/ (two levels up from src/ then into assets/fonts/)
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fonts_dir = os.path.join(project_root, "assets", "fonts")
     font_map = {
         "JA": "NotoSansJP-VariableFont_wght.ttf",
         "KO": "NotoSansKR-VariableFont_wght.ttf",
@@ -125,7 +126,7 @@ def get_font_for_language(lang_code: str, size: int = 20):
                     return ImageFont.truetype(candidate, size)
                 except Exception:
                     break
-    fallback = os.path.join(fonts_dir, "NotoSans-VariableFont_wdth,wght.ttf")
+    fallback = os.path.join(fonts_dir, "NotoSans-Italic-VariableFont_wdth,wght.ttf")
     try:
         return ImageFont.truetype(fallback, size)
     except Exception:
