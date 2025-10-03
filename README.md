@@ -53,7 +53,7 @@ Bot Discord avançado desenvolvido especialmente para guildas de Albion Online, 
 
 ## 🚀 Como Começar
 
-### Pr\u00e9-requisitos
+### Pré-requisitos
 
 - Python 3.11 ou superior
 - Conta Discord Developer com bot criado
@@ -98,7 +98,7 @@ Após iniciar o bot pela primeira vez:
 ## 📁 Estrutura do Projeto
 
 ```
-v18/
+AlbionBot-V19/
 ├── src/
 │   └── main.py                 # Código principal do bot
 ├── bot-language/
@@ -107,16 +107,25 @@ v18/
 │   ├── HOW_TO_USE.md          # Guia completo de comandos
 │   ├── CONTRIBUTING.md        # Guia de contribuição
 │   └── CHANGELOG.md           # Histórico de mudanças
+├── assets/
+│   └── fonts/                 # Fontes NotoSans para suporte multilíngue
+│       ├── NotoSansArabic-VariableFont_wdth,wght.ttf
+│       ├── NotoSans-Italic-VariableFont_wdth,wght.ttf
+│       ├── NotoSansJP-VariableFont_wght.ttf
+│       ├── NotoSansKR-VariableFont_wght.ttf
+│       ├── NotoSansSC-VariableFont_wght.ttf
+│       └── NotoSansTC-VariableFont_wght.ttf
+├── tests/
+│   └── test_import.py         # Testes de importação
+├── examples/                  # Exemplos de uso (futuro)
+├── archive/                   # Arquivos históricos
+│   ├── .local_backup/
+│   └── README.md
+├── .env.example               # Template para configuração
+├── .gitignore                 # Arquivos ignorados pelo Git
 ├── README.md                  # Este arquivo
 ├── pyproject.toml             # Dependências do projeto
-├── .gitignore                 # Arquivos ignorados pelo Git
-├── assets/
-│   └── fonts/        # NotoSans*.ttf fonts
-├── tests/
-│   └── test_import.py
-├── examples/
-├── archive/              # Fontes para suporte multilíngue
-└── multa_permissions.json     # Permissões de multa (gerado)
+└── multa_permissions.json     # Permissões de multa (gerado em runtime)
 ```
 
 ---
@@ -132,7 +141,7 @@ v18/
 
 ### Para Membros com Cargos 🎭
 
-- `/regear-post <role> <topic> [files]` - Envia pedido de regear (at\u00e9 5 arquivos)
+- `/regear-post <role> <topic> [files]` - Envia pedido de regear (até 5 arquivos)
 
 ### Para Admin/Manager O Rebanho 👑
 
@@ -210,15 +219,15 @@ Todas as mudanças importantes estão documentadas no [CHANGELOG.md](docs/CHANGE
 
 ### Versões Recentes
 
+- **v19.0.0** (2025-10-03) - Reorganização profissional, segurança aprimorada, testes implementados
 - **v18.0.0** (2025-10-03) - Mensagens simplificadas, CTA close redesenhado
 - **v17.0.0** (2025-10-03) - Proteção de cargos, sistema de permissões
-- **v16.0.0** (2025-10-03) - Correções críticas de bugs
 
 ---
 
 ## 📜 Licença
 
-Este projeto \u00e9 distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
+Este projeto é distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
 
 ---
 
