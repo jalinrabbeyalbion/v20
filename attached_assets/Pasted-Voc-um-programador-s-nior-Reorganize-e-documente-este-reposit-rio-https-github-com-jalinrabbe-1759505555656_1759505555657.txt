@@ -1,0 +1,40 @@
+Você é um programador sênior. Reorganize e documente este repositório (https://github.com/jalinrabbeyalbion/v18) e prepare-o para a atualização V19.
+
+Requisitos principais:
+1) NÃO coloque tokens ou secrets em arquivos versionados.
+   - Crie/atualize um arquivo `.env.example` com a variável: DISCORD_BOT_TOKEN=your_token_here
+   - Garanta que `.env` esteja listado em .gitignore.
+   - Documente no README como o usuário deve configurar o token via variável de ambiente local ou GitHub Secrets.
+
+2) Organização de pastas:
+   - src/ → código-fonte principal
+   - bot-language/ → traduções (garanta que TODO texto do bot esteja traduzível aqui)
+   - docs/ → HOW_TO_USE.md, CONTRIBUTING.md, CHANGELOG.md
+   - assets/ → fonts, imagens (mova NotoSans*.ttf → assets/fonts/)
+   - tests/, examples/
+   - Mova ou remova arquivos de configuração do Replit que não são necessários para execução (ex: `.local/`)
+
+3) Traduções:
+   - Garanta que TODO texto exibido pelo bot (mensagens, prints, notificações, descrições de slash commands) use o sistema de traduções em `bot-language/`.
+   - Adicione entradas faltantes para os idiomas presentes no `bot-language`.
+   - Se detectar strings hard-coded no `src/`, substitua por chamadas a `i18n.get("key")` ou equivalente e adicione a chave em todos os JSONs de tradução.
+
+4) Documentação:
+   - Atualize README.md (badges, clone URL para V19, tree, links).
+   - Gere/atualize docs/HOW_TO_USE.md com tabelas por idioma, usando `bot-language/`.
+   - Atualize docs/CHANGELOG.md com as mudanças aplicadas. Se o script modificar arquivos, adicione uma entrada sob [Unreleased] com resumo.
+
+5) Limpeza:
+   - Apague arquivos desnecessários (ex.: `.local/`, caches, backups). Se não tiver certeza, mova para `archive/` com README explicando por que foi movido.
+   - Adicione/atualize `.gitignore`.
+
+6) last_changes.txt:
+   - Ao final, gere um arquivo `last_changes.txt` contendo exatamente uma linha com: `<categoria>: <resumo curto>`
+     - Categoria deve ser uma de: feat, fix, docs, chore, refactor
+     - Ex: `docs: atualização automática de README e HOW_TO_USE`
+
+7) Testes:
+   - Se existirem testes automatizados, execute-os e inclua o resultado (pass/fail) no final do `last_changes.txt`.
+   - Se não existirem, adicione um teste básico que verifica importação de `src/main.py` sem exceções.
+
+Autorização: você tem autonomia para aplicar as mudanças necessárias sem pedir confirmação. Não altere nem exponha o token. 
