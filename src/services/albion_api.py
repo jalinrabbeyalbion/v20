@@ -2,21 +2,21 @@
 Albion Online API integration service
 """
 
-import aiohttp
-import json
-from typing import List, Tuple, Optional
-from PIL import Image
-from io import BytesIO
 import asyncio
+import json
+from io import BytesIO
+
+import aiohttp
+from PIL import Image
 
 
 class AlbionAPI:
     """Handles all Albion Online API interactions"""
 
-    def __init__(self, items_json_url: str, cities: List[str]):
+    def __init__(self, items_json_url: str, cities: list[str]):
         self.items_json_url = items_json_url
         self.cities = cities
-        self.items_data: Optional[List[dict]] = None
+        self.items_data: list[dict] | None = None
 
     async def load_items(self) -> None:
         """Load Albion Online items database from official repository"""
@@ -32,7 +32,7 @@ class AlbionAPI:
 
     async def fetch_price(
         self, session: aiohttp.ClientSession, url: str, params: dict, item_id: str, translator
-    ) -> List[Tuple]:
+    ) -> list[tuple]:
         """Fetch price data for a single item"""
         result = []
         try:
@@ -57,8 +57,8 @@ class AlbionAPI:
         return result
 
     async def get_sell_orders(
-        self, item_ids: List[str], forced_quality: Optional[int], lang: str, translator
-    ) -> List[Tuple]:
+        self, item_ids: list[str], forced_quality: int | None, lang: str, translator
+    ) -> list[tuple]:
         """Get sell orders for multiple items"""
         results = []
 
@@ -88,7 +88,7 @@ class AlbionAPI:
 
         return results
 
-    async def fetch_icon(self, item_id: str, max_retries: int = 3) -> Optional[Image.Image]:
+    async def fetch_icon(self, item_id: str, max_retries: int = 3) -> Image.Image | None:
         """Fetch item icon from Albion Online CDN"""
         used_id = item_id.split("@")[0]
         icon_url = f"https://render.albiononline.com/v1/item/{used_id}.png"

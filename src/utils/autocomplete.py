@@ -3,8 +3,10 @@ Autocomplete functionality for item names with fuzzy matching
 """
 
 import difflib
-from typing import List, Dict, Any, Optional, Tuple
+from typing import Any
+
 from discord import app_commands
+
 from .formatters import normalize_text
 
 
@@ -12,11 +14,11 @@ class AutocompleteManager:
     """Manages autocomplete cache and suggestions for Albion items"""
 
     def __init__(self):
-        self.cache: Dict[str, List[Dict[str, str]]] = {}
-        self.items_data: Optional[List[Dict[str, Any]]] = None
+        self.cache: dict[str, list[dict[str, str]]] = {}
+        self.items_data: list[dict[str, Any]] | None = None
         self.current_language = "EN-US"
 
-    def set_items_data(self, items_data: List[Dict[str, Any]]) -> None:
+    def set_items_data(self, items_data: list[dict[str, Any]]) -> None:
         """Set the items data and rebuild cache"""
         self.items_data = items_data
         self.build_cache()
@@ -66,12 +68,12 @@ class AutocompleteManager:
 
         print(f"✅ Autocomplete cache built for {len(languages)} languages")
 
-    def _extract_base_id(self, item: Dict[str, Any]) -> Optional[str]:
+    def _extract_base_id(self, item: dict[str, Any]) -> str | None:
         """Extract base ID from item data"""
         if "ID" in item and isinstance(item["ID"], str) and item["ID"].startswith("T"):
             return item["ID"]
 
-        for k, v in item.items():
+        for _k, v in item.items():
             if isinstance(v, str) and v.startswith("T"):
                 return v
 
@@ -86,7 +88,7 @@ class AutocompleteManager:
 
         for item in self.items_data:
             found = False
-            for k, v in item.items():
+            for _k, v in item.items():
                 if isinstance(v, str) and v.startswith("T") and v.split("@")[0] == base:
                     found = True
                     break
@@ -104,7 +106,7 @@ class AutocompleteManager:
 
         return base
 
-    def parse_user_input(self, user_input: str) -> Tuple[Optional[str], Optional[str], int]:
+    def parse_user_input(self, user_input: str) -> tuple[str | None, str | None, int]:
         """
         Parse user input and convert to Albion item ID
         Supports formats like: "sword", "sword 5.1", "iron ore 10"
@@ -177,7 +179,7 @@ class AutocompleteManager:
 
     def get_suggestions(
         self, user_input: str, lang: str = "EN-US", max_suggestions: int = 5
-    ) -> List[str]:
+    ) -> list[str]:
         """Get item suggestions based on fuzzy matching"""
         normalized_input = normalize_text(user_input)
 
@@ -200,7 +202,7 @@ class AutocompleteManager:
 
         return suggestions
 
-    async def item_autocomplete(self, interaction, current: str) -> List[app_commands.Choice]:
+    async def item_autocomplete(self, interaction, current: str) -> list[app_commands.Choice]:
         """
         Autocomplete for item names based on current language
         Uses fuzzy matching to suggest items even with partial/incorrect typing

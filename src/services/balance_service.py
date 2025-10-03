@@ -2,7 +2,7 @@
 Balance management service
 """
 
-from typing import Dict
+
 from ..database.json_storage import JSONStorage
 
 
@@ -11,7 +11,7 @@ class BalanceService:
 
     def __init__(self, storage: JSONStorage):
         self.storage = storage
-        self.balance_data: Dict[str, int] = {}
+        self.balance_data: dict[str, int] = {}
         self.load()
 
     def load(self) -> None:
@@ -54,7 +54,7 @@ class BalanceService:
         self.balance_data = {}
         self.save()
 
-    def get_all_balances(self) -> Dict[str, int]:
+    def get_all_balances(self) -> dict[str, int]:
         """Get all user balances"""
         return self.balance_data.copy()
 

@@ -2,10 +2,10 @@
 Image generation utilities for price tables
 """
 
-from typing import List, Tuple, Any
 from PIL import Image, ImageDraw
-from .translations import get_font_for_language
+
 from .formatters import format_price
+from .translations import get_font_for_language
 
 
 class ImageGenerator:
@@ -15,7 +15,7 @@ class ImageGenerator:
         self.translations = translations
 
     def create_price_image(
-        self, results: List[Tuple], total_sum: float, lang: str = "EN-US"
+        self, results: list[tuple], total_sum: float, lang: str = "EN-US"
     ) -> Image.Image:
         """
         Create PNG image with price table and item icons
@@ -60,7 +60,7 @@ class ImageGenerator:
 
         y += 50
 
-        for tier_enchant, name, quality, city, price, used_id, quality_number, qtd, icon in results:
+        for tier_enchant, name, quality, city, price, _used_id, _quality_number, qtd, icon in results:
             if icon:
                 try:
                     img.paste(icon, (x_icon, y), icon)

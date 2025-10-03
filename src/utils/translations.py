@@ -2,9 +2,10 @@
 Translation and internationalization utilities
 """
 
-import os
 import json
-from typing import Any, Dict
+import os
+from typing import Any
+
 from PIL import ImageFont
 
 
@@ -13,7 +14,7 @@ class Translator:
 
     def __init__(self):
         self.current_language = "EN-US"
-        self.translations: Dict[str, Any] = {}
+        self.translations: dict[str, Any] = {}
         self._load_translations()
 
     def _load_translations(self) -> None:
@@ -23,7 +24,7 @@ class Translator:
             "bot-language",
             "translations.json",
         )
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, encoding="utf-8") as f:
             self.translations = json.load(f)
 
     def set_language(self, language_code: str) -> None:
@@ -41,9 +42,7 @@ class Translator:
         Returns:
             Translated and formatted string
         """
-        lang_map = self.translations.get(
-            self.current_language, self.translations.get("EN-US", {})
-        )
+        lang_map = self.translations.get(self.current_language, self.translations.get("EN-US", {}))
         val = lang_map.get(key, self.translations.get("EN-US", {}).get(key, key))
 
         if isinstance(val, str):
@@ -59,18 +58,18 @@ class Translator:
 
     def get_quality_translation(self, quality_number: int) -> str:
         """Get quality name translation"""
-        qualities = self.translations.get(
-            self.current_language, self.translations["EN-US"]
-        ).get("qualities", {})
+        qualities = self.translations.get(self.current_language, self.translations["EN-US"]).get(
+            "qualities", {}
+        )
         return qualities.get(str(int(quality_number)), str(quality_number))
 
     def get_quality_choices(self):
         """Get quality choices for Discord autocomplete"""
         from discord import app_commands
 
-        qualities = self.translations.get(
-            self.current_language, self.translations["EN-US"]
-        ).get("qualities", {})
+        qualities = self.translations.get(self.current_language, self.translations["EN-US"]).get(
+            "qualities", {}
+        )
         return [
             app_commands.Choice(name=name, value=str(num))
             for num, name in qualities.items()

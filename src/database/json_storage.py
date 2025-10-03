@@ -4,7 +4,7 @@ JSON-based data persistence layer
 
 import json
 import os
-from typing import Dict, Any, Optional
+from typing import Any
 
 
 class JSONStorage:
@@ -31,7 +31,7 @@ class JSONStorage:
         filepath = self._get_filepath(filename)
 
         try:
-            with open(filepath, "r", encoding="utf-8") as f:
+            with open(filepath, encoding="utf-8") as f:
                 return json.load(f)
         except FileNotFoundError:
             return default if default is not None else {}
@@ -63,7 +63,7 @@ class JSONStorage:
             print(f"❌ Error saving {filename}: {e}")
             return False
 
-    def load_role_selection(self) -> Dict[str, Optional[int]]:
+    def load_role_selection(self) -> dict[str, int | None]:
         """Load role selection data"""
         data = self.load("role_selection_data.json", {})
         return {
@@ -76,23 +76,21 @@ class JSONStorage:
         data = {"message_id": message_id, "channel_id": channel_id}
         success = self.save("role_selection_data.json", data)
         if success:
-            print(
-                f"✅ Role selection data saved: message_id={message_id}, channel_id={channel_id}"
-            )
+            print(f"✅ Role selection data saved: message_id={message_id}, channel_id={channel_id}")
         return success
 
-    def load_balance_data(self) -> Dict[str, int]:
+    def load_balance_data(self) -> dict[str, int]:
         """Load balance data for all users"""
         return self.load("balance_data.json", {})
 
-    def save_balance_data(self, balance_data: Dict[str, int]) -> bool:
+    def save_balance_data(self, balance_data: dict[str, int]) -> bool:
         """Save balance data for all users"""
         return self.save("balance_data.json", balance_data)
 
-    def load_multa_permissions(self) -> Dict[str, Any]:
+    def load_multa_permissions(self) -> dict[str, Any]:
         """Load multa permissions data"""
         return self.load("multa_permissions.json", {})
 
-    def save_multa_permissions(self, permissions_data: Dict[str, Any]) -> bool:
+    def save_multa_permissions(self, permissions_data: dict[str, Any]) -> bool:
         """Save multa permissions data"""
         return self.save("multa_permissions.json", permissions_data)

@@ -2,8 +2,10 @@
 Multa (fine) management service
 """
 
-from typing import Dict, Any
+from typing import Any
+
 import discord
+
 from ..database.json_storage import JSONStorage
 
 
@@ -12,7 +14,7 @@ class MultaService:
 
     def __init__(self, storage: JSONStorage):
         self.storage = storage
-        self.permissions: Dict[str, Any] = {}
+        self.permissions: dict[str, Any] = {}
         self.load()
 
     def load(self) -> None:
