@@ -4,6 +4,23 @@
 
 A professional multilingual Discord bot designed specifically for Albion Online guilds. The bot provides comprehensive guild management features including real-time market price lookup, member balance tracking, regear request management, CTA (Call to Arms) coordination, role selection systems, and fine management. Built with discord.py 2.6.3 and Python 3.11, the bot supports 9 languages and serves as a complete guild operations platform.
 
+## Recent Changes
+
+**October 3, 2025** - Professional Infrastructure Complete:
+- ✅ Created comprehensive documentation (README.md, HOW_TO_USE.md, .env.example)
+- ✅ Implemented full test suite with pytest (balance, API, formatters tests)
+- ✅ Configured GitHub Actions CI/CD with Black, Ruff, Mypy enforcement
+- ✅ Added MIT License and requirements.txt
+- ✅ Bot fully operational with 19 commands, autocomplete, and 9-language support
+- ⏳ Modular refactoring planned (src/commands, services, database, utils structure created)
+
+**September 2024** - Version 19 Launch:
+- Added CTA unified dropdown system
+- Implemented button-based role selection
+- Enhanced fine (multa) system with private threads
+- Added autocomplete for build-price command
+- Improved error handling and user experience
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -70,16 +87,37 @@ Preferred communication style: Simple, everyday language.
 ### Project Structure
 ```
 /
-├── src/main.py                    # Main bot code
-├── bot-language/
-│   ├── translations.json          # i18n strings
-│   └── *.ttf                      # Font files
+├── src/
+│   ├── main.py                    # Main bot entry point (2773 lines)
+│   ├── config.py                  # Configuration management
+│   ├── commands/                  # Command modules (structure ready)
+│   ├── services/                  # Business logic (structure ready)
+│   │   ├── albion_api.py         # Albion market API service
+│   │   └── balance_service.py    # Balance management service
+│   ├── database/                  # Data persistence (structure ready)
+│   │   └── json_storage.py       # JSON file operations
+│   └── utils/                     # Utilities (structure ready)
+│       └── formatters.py         # Formatting helpers
+├── tests/                         # Test suite
+│   ├── test_import.py            # Basic import tests
+│   ├── test_balance_service.py   # Balance logic tests
+│   ├── test_albion_api.py        # API tests with mocks
+│   └── test_formatters.py        # Formatter tests
+├── bot-language/                  # i18n translations
+│   ├── translations.json         # Translation strings
+│   └── *.ttf                     # Font files
 ├── docs/                          # Documentation
-│   ├── CHANGELOG.md
-│   ├── HOW_TO_USE.md
-│   └── CONTRIBUTING.md
+│   ├── README.md                 # Main project README
+│   ├── HOW_TO_USE.md             # Complete setup guide
+│   └── CONTRIBUTING.md           # Contribution guidelines
+├── .github/workflows/             # CI/CD
+│   └── ci.yml                    # GitHub Actions pipeline
 ├── role_selection_data.json       # Role system state
-└── pyproject.toml                 # Project config
+├── balance_data.json              # Member balances
+├── pyproject.toml                 # Project config (Black, Ruff, Mypy)
+├── requirements.txt               # Python dependencies
+├── .env.example                   # Environment template
+└── LICENSE                        # MIT License
 ```
 
 ## External Dependencies
@@ -106,3 +144,40 @@ Preferred communication style: Simple, everyday language.
 - **Required Environment Variable**: `DISCORD_BOT_TOKEN` for bot authentication
 - **No Database Setup**: Zero external database dependencies
 - **No Additional Services**: Self-contained deployment model
+
+## Code Quality & Testing
+
+### Quality Tools (Configured in pyproject.toml)
+- **Black**: Code formatting with line-length=100
+- **Ruff**: Fast Python linter with comprehensive rules
+- **Mypy**: Type checking (strict mode disabled for gradual adoption)
+
+### Test Suite (pytest)
+- **Unit Tests**: Balance service, Albion API, formatters
+- **Mocking**: Discord.py and aiohttp mocked for isolated testing
+- **Coverage**: Core services covered, integration tests pending
+
+### CI/CD Pipeline (GitHub Actions)
+- **Automated Checks**: Black formatting, Ruff linting, Mypy type checking
+- **Test Matrix**: Python 3.11 and 3.12
+- **Security Scans**: Bandit and Safety checks
+- **Coverage Reports**: Codecov integration
+
+## Development Status
+
+### Completed ✅
+- Professional documentation suite (README, HOW_TO_USE, .env.example)
+- Test infrastructure with mocks for Discord and Albion API
+- GitHub Actions CI/CD with quality enforcement
+- MIT License and dependency management
+- Bot operational with all 19 commands working
+- Modular folder structure created (src/commands, services, database, utils)
+
+### Pending ⏳
+- Complete modular refactoring:
+  - Migrate commands from main.py to src/commands/
+  - Migrate business logic to src/services/
+  - Migrate database functions to src/database/
+  - Migrate utilities to src/utils/
+- Expand integration tests
+- Add type hints throughout codebase
