@@ -1,248 +1,138 @@
 <p align="center">
-  <img src="https://img.shields.io/github/license/jalinrabbeyalbion/v18?style=for-the-badge" alt="License" />
   <img src="https://img.shields.io/badge/version-19.0.0-blue?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/python-3.11+-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/discord.py-2.6.3-7289da?style=for-the-badge&logo=discord&logoColor=white" alt="Discord.py" />
-  <img src="https://img.shields.io/badge/python-3.11-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/status-active-success?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/code_style-black-000000?style=for-the-badge" alt="Code Style" />
 </p>
 
-<h1 align="center">⚔️ Albion Online Discord Bot V19 ⚔️</h1>
+<h1 align="center">⚔️ Albion Online Discord Bot ⚔️</h1>
 
 <p align="center">
-  <strong>Bot Discord profissional multilíngue para guildas de Albion Online</strong>
+  <strong>Professional multilingual Discord bot for Albion Online guilds</strong>
   <br>
-  Sistema completo de regear, gestão de balanço, CTAs e muito mais!
+  Complete regear, balance, CTA and fine management system
 </p>
 
 ---
 
-## 📖 Sobre o Projeto
+## ✨ Features
 
-Bot Discord avançado desenvolvido especialmente para guildas de Albion Online, oferecendo:
+- 🔍 **Real-time Market Prices** - Live Albion Online market data
+- 💰 **Balance Management** - Track member balances and transactions  
+- 🎯 **Regear System** - Streamlined regear request and payment processing
+- 📅 **CTA Management** - Automated Call-to-Arms thread creation
+- 🌐 **Multilingual** - 9 languages with full translations
+- 🎭 **Role Selection** - Interactive button-based role system
+- 💸 **Fine System** - Automated fine management with notifications
 
-- 🔍 **Consulta de Preços** - Busca em tempo real de preços do mercado do Albion Online
-- 💰 **Sistema de Balanço** - Gestão completa de saldos de membros
-- 🎯 **Gerenciamento de Regear** - Controle total de pedidos e pagamentos de regear
-- 📅 **Sistema de CTA** - Criação e fechamento automatizado de threads de CTA
-- 🌐 **Suporte Multilíngue** - 9 idiomas suportados com traduções completas
-- 🎭 **Seleção de Cargos** - Sistema interativo com botões Discord
-- 💸 **Sistema de Multas** - Gestão de multas com threads e notificações
+## 🚀 Quick Start
 
----
-
-## ✨ Novidades da Versão 18
-
-### 🔥 Melhorias Principais
-
-#### 1. **Mensagens de Erro Simplificadas**
-- ✅ `/build-price` e `/regear-pay` agora mostram apenas "Item não encontrado. Verifique se escreveu o nome correto"
-- ❌ Removidas sugestões automáticas que poluíam as mensagens
-
-#### 2. **CTA Close Redesenhado**
-- ✅ Dropdown unificado mostrando todos os CTAs abertos no formato: **CTA 02/10/2025 12:00**
-- ✅ Não precisa mais informar data e hora manualmente
-- ✅ Mensagem de fechamento menciona automaticamente o cargo responsável
-- ✅ Interface mais limpa e intuitiva
-
-#### 3. **Estrutura Profissional**
-- 📁 Código organizado em diretórios (src/, bot/, docs/, bot-language/)
-- 📚 Documentação completa em múltiplos idiomas
-- 🛠️ Configuração simplificada com pyproject.toml
-
----
-
-## 🚀 Como Começar
-
-### Pré-requisitos
-
-- Python 3.11 ou superior
-- Conta Discord Developer com bot criado
-- Token do bot Discord
-
-### Instalação
-
-1. **Clone o repositório**
 ```bash
-git clone https://github.com/jalinrabbeyalbion/v18.git
-cd v18
-```
+# Clone repository
+git clone https://github.com/jalinrabbeyalbion/v19.git
+cd v19
 
-2. **Instale as dependências**
-```bash
-pip install discord-py aiohttp pillow
-# ou usando uv (recomendado)
-uv add discord-py aiohttp pillow
-```
+# Install dependencies
+pip install -r requirements.txt
 
-3. **Configure o token do bot**
-```bash
-# Crie um arquivo .env ou configure a variável de ambiente
-export DISCORD_BOT_TOKEN="seu_token_aqui"
-```
+# Configure environment
+cp .env.example .env
+# Edit .env and add your DISCORD_BOT_TOKEN
 
-4. **Execute o bot**
-```bash
+# Run bot
 python src/main.py
 ```
 
-### Primeira Execução
+## 📚 Documentation
 
-Após iniciar o bot pela primeira vez:
+**For detailed setup instructions, command reference, and examples:**  
+➡️ **[READ THE HOW_TO_USE.md GUIDE](docs/HOW_TO_USE.md)**
 
-1. Use `/bot-install` para criar todos os cargos e canais automaticamente
-2. O canal de seleção de cargos será criado automaticamente (🎭select-your-role)
-3. Configure o canal de logs com `/set-log-money #seu-canal-logs`
+## 🛠️ Technology Stack
 
----
+- **Python 3.11** - Core language
+- **discord.py 2.6.3** - Discord API wrapper
+- **aiohttp** - Async HTTP client  
+- **Pillow** - Image processing
+- **Black, Ruff, Mypy** - Code quality tools
+- **Pytest** - Testing framework
 
-## 📁 Estrutura do Projeto
+## 🌍 Supported Languages
+
+| Language | Code | Status |
+|----------|------|--------|
+| 🇺🇸 English | EN-US | ✅ |
+| 🇧🇷 Português | PT-BR | ✅ |
+| 🇪🇸 Español | ES-ES | ✅ |
+| 🇩🇪 Deutsch | DE-DE | ✅ |
+| 🇫🇷 Français | FR-FR | ✅ |
+| 🇷🇺 Русский | RU-RU | ✅ |
+| 🇨🇳 中文 | ZH-CN | ✅ |
+| 🇯🇵 日本語 | JA-JP | ✅ |
+| 🇰🇷 한국어 | KO-KR | ✅ |
+
+## 🏗️ Project Structure
 
 ```
-AlbionBot-V19/
+albion-discord-bot/
 ├── src/
-│   └── main.py                 # Código principal do bot
-├── bot-language/
-│   └── translations.json       # Traduções para 9 idiomas
-├── docs/
-│   ├── HOW_TO_USE.md          # Guia completo de comandos
-│   ├── CONTRIBUTING.md        # Guia de contribuição
-│   └── CHANGELOG.md           # Histórico de mudanças
-├── assets/
-│   └── fonts/                 # Fontes NotoSans para suporte multilíngue
-│       ├── NotoSansArabic-VariableFont_wdth,wght.ttf
-│       ├── NotoSans-Italic-VariableFont_wdth,wght.ttf
-│       ├── NotoSansJP-VariableFont_wght.ttf
-│       ├── NotoSansKR-VariableFont_wght.ttf
-│       ├── NotoSansSC-VariableFont_wght.ttf
-│       └── NotoSansTC-VariableFont_wght.ttf
-├── tests/
-│   └── test_import.py         # Testes de importação
-├── examples/                  # Exemplos de uso (futuro)
-├── archive/                   # Arquivos históricos
-│   ├── .local_backup/
-│   └── README.md
-├── .env.example               # Template para configuração
-├── .gitignore                 # Arquivos ignorados pelo Git
-├── README.md                  # Este arquivo
-├── pyproject.toml             # Dependências do projeto
-└── multa_permissions.json     # Permissões de multa (gerado em runtime)
+│   ├── main.py              # Main bot entry point
+│   ├── config.py            # Configuration management
+│   ├── commands/            # Discord command handlers
+│   ├── services/            # Business logic services
+│   ├── database/            # Data persistence layer
+│   └── utils/               # Utility functions
+├── bot-language/            # Translation files
+├── assets/                  # Fonts and resources
+├── tests/                   # Test suite
+├── docs/                    # Documentation
+└── .github/workflows/       # CI/CD pipelines
 ```
 
----
+## 🧪 Development
 
-## 🎮 Comandos Disponíveis
+```bash
+# Install dev dependencies
+pip install -e ".[dev]"
 
-### Para Todos os Membros 👥
+# Format code
+black src/
 
-- `/balance-check [member]` - Consulta saldo de um membro
-- `/lb` - Mostra ranking completo de saldos
-- `/build-price <items> [quality]` - Consulta preços de itens do Albion
-- `/how-to-use` - Gera documentação no idioma escolhido
+# Lint code
+ruff check src/
 
-### Para Membros com Cargos 🎭
+# Type check
+mypy src/
 
-- `/regear-post <role> <topic> [files]` - Envia pedido de regear (até 5 arquivos)
+# Run tests
+pytest tests/
+```
 
-### Para Admin/Manager O Rebanho 👑
+## 📝 License
 
-- `/set-log-money <channel>` - Define canal de logs
-- `/balance-add <member> <amount>` - Adiciona saldo
-- `/balance-remove <member> <amount>` - Remove saldo
-- `/regear-pay <member>` - Processa pagamento de regear
-- `/cta-open <date> <time>` - Cria threads de CTA
-- `/cta-close` - Fecha CTAs (dropdown unificado)
-- `/multa-add <member> <amount> <reason>` - Aplica multa
-- `/multa-remove <member> <amount>` - Remove multa
-- `/multa-perms` - Gerencia permissões de multa
-- `/setup-roles` - Configura canal de seleção de cargos
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-### Para Dono do Servidor 👑
+## 🤝 Contributing
 
-- `/bot-language` - Altera idioma do bot
-- `/bot-install` - Instala toda infraestrutura
-- `/bot-delete` - Remove toda infraestrutura
-- `/balance-reset` - Reseta todos os saldos
+Contributions are welcome! Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
 
-📚 **Documentação completa:** Veja [HOW_TO_USE.md](docs/HOW_TO_USE.md) para guia detalhado em múltiplos idiomas
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
----
+## 💬 Support
 
-## 🌍 Idiomas Suportados
-
-<table>
-  <tr>
-    <td>🇺🇸 English</td>
-    <td>🇧🇷 Português</td>
-    <td>🇪🇸 Español</td>
-  </tr>
-  <tr>
-    <td>🇩🇪 Deutsch</td>
-    <td>🇫🇷 Français</td>
-    <td>🇷🇺 Русский</td>
-  </tr>
-  <tr>
-    <td>🇨🇳 中文</td>
-    <td>🇯🇵 日本語</td>
-    <td>🇰🇷 한국어</td>
-  </tr>
-</table>
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Python 3.11** - Linguagem principal
-- **discord.py 2.6.3** - Biblioteca Discord
-- **aiohttp 3.12.15** - Cliente HTTP assíncrono
-- **Pillow 11.3.0** - Processamento de imagens
-- **Albion Online Data API** - Dados de mercado em tempo real
-
----
-
-## 🤝 Contribuindo
-
-Contribuições são sempre bem-vindas! Por favor, leia nosso [CONTRIBUTING.md](docs/CONTRIBUTING.md) para detalhes sobre o processo de contribuição.
-
-### Como Contribuir
-
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
----
-
-## 📝 Changelog
-
-Todas as mudanças importantes estão documentadas no [CHANGELOG.md](docs/CHANGELOG.md).
-
-### Versões Recentes
-
-- **v19.0.0** (2025-10-03) - Reorganização profissional, segurança aprimorada, testes implementados
-- **v18.0.0** (2025-10-03) - Mensagens simplificadas, CTA close redesenhado
-- **v17.0.0** (2025-10-03) - Proteção de cargos, sistema de permissões
-
----
-
-## 📜 Licença
-
-Este projeto é distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
-
----
-
-## 💬 Suporte
-
-Precisa de ajuda? Entre em contato:
-
-- 📧 Abra uma [issue](https://github.com/jalinrabbeyalbion/v18/issues)
-- 💬 Junte-se ao nosso servidor Discord
-- 📖 Consulte a [documentação completa](docs/HOW_TO_USE.md)
+- 📖 [Full Documentation](docs/HOW_TO_USE.md)
+- 🐛 [Report Issues](https://github.com/jalinrabbeyalbion/v19/issues)
+- 💬 [Discord Server](https://discord.gg/your-server)
 
 ---
 
 <p align="center">
-  Feito com ❤️ para a comunidade de Albion Online
+  Made with ❤️ for the Albion Online community
   <br>
-  <sub>Bot desenvolvido e mantido pela guilda O Rebanho</sub>
+  <sub>Developed and maintained by O Rebanho Guild</sub>
 </p>
