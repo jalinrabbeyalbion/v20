@@ -1,0 +1,1 @@
+chore: reorganização profissional do repositório V19 com estrutura de pastas otimizada, segurança aprimorada (.env.example, .gitignore), fontes em assets/fonts/, testes implementados e documentação corrigida (encoding UTF-8)
