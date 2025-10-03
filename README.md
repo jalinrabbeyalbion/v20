@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://img.shields.io/github/license/jalinrabbeyalbion/V17?style=for-the-badge" alt="License" />
-  <img src="https://img.shields.io/badge/version-18.1.0-blue?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/github/license/jalinrabbeyalbion/v18?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/version-19.0.0-blue?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/discord.py-2.6.3-7289da?style=for-the-badge&logo=discord&logoColor=white" alt="Discord.py" />
   <img src="https://img.shields.io/badge/python-3.11-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/status-active-success?style=for-the-badge" alt="Status" />
 </p>
 
-<h1 align="center">⚔️ Albion Online Discord Bot V18 ⚔️</h1>
+<h1 align="center">⚔️ Albion Online Discord Bot V19 ⚔️</h1>
 
 <p align="center">
   <strong>Bot Discord profissional multil\u00edngue para guildas de Albion Online</strong>
@@ -63,8 +63,8 @@ Bot Discord avan\u00e7ado desenvolvido especialmente para guildas de Albion Onli
 
 1. **Clone o reposit\u00f3rio**
 ```bash
-git clone https://github.com/jalinrabbeyalbion/V17.git
-cd V17
+git clone https://github.com/jalinrabbeyalbion/v18.git
+cd v18
 ```
 
 2. **Instale as depend\u00eancias**
@@ -98,7 +98,7 @@ Ap\u00f3s iniciar o bot pela primeira vez:
 ## 📁 Estrutura do Projeto
 
 ```
-V17/
+v18/
 ├── src/
 │   └── main.py                 # C\u00f3digo principal do bot
 ├── bot-language/
@@ -110,7 +110,12 @@ V17/
 ├── README.md                  # Este arquivo
 ├── pyproject.toml             # Depend\u00eancias do projeto
 ├── .gitignore                 # Arquivos ignorados pelo Git
-├── NotoSans*.ttf              # Fontes para suporte multil\u00edngue
+├── assets/
+│   └── fonts/        # NotoSans*.ttf fonts
+├── tests/
+│   └── test_import.py
+├── examples/
+├── archive/              # Fontes para suporte multil\u00edngue
 └── multa_permissions.json     # Permiss\u00f5es de multa (gerado)
 ```
 
@@ -221,7 +226,7 @@ Este projeto \u00e9 distribu\u00eddo sob a licen\u00e7a MIT. Veja `LICENSE` para
 
 Precisa de ajuda? Entre em contato:
 
-- 📧 Abra uma [issue](https://github.com/jalinrabbeyalbion/V17/issues)
+- 📧 Abra uma [issue](https://github.com/jalinrabbeyalbion/v18/issues)
 - 💬 Junte-se ao nosso servidor Discord
 - 📖 Consulte a [documenta\u00e7\u00e3o completa](docs/HOW_TO_USE.md)
 
